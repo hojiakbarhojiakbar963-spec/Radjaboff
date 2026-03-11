@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HRB Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0a0a0a;
+color:white;
+transition:0.4s;
+}
+
+.light{
+background:white;
+color:black;
+}
+
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+z-index:9999;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 70px;
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav li{
+margin-left:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:cyan;
+}
+
+.toggle{
+border:1px solid cyan;
+padding:6px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:70px;
+text-shadow:3px 3px #ff0055;
+}
+
+.typing{
+margin-top:20px;
+font-size:26px;
+color:#aaa;
+}
+
+#particles-js{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.projects{
+padding:120px 50px;
+text-align:center;
+}
+
+.grid{
+margin-top:50px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:#111;
+padding:30px;
+border-radius:20px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px cyan;
+}
+
+.contact{
+padding:120px;
+text-align:center;
+}
+
+.contact input,
+.contact textarea{
+width:300px;
+padding:10px;
+margin:10px;
+background:#111;
+border:1px solid #333;
+color:white;
+}
+
+footer{
+padding:20px;
+text-align:center;
+color:#888;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+nav{
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">Loading...</div>
+
+<div id="particles-js"></div>
+
+<nav>
+
+<div class="logo">HRB</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="toggle" onclick="mode()">Mode</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<h1 id="name"></h1>
+
+<div class="typing">
+<span id="text"></span>
+</div>
+
+</section>
+
+<section class="projects" id="projects">
+
+<h2>Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>Modern personal portfolio</p>
+</div>
+
+<div class="card">
+<h3>Landing Page</h3>
+<p>Responsive website</p>
+</div>
+
+<div class="card">
+<h3>UI Design</h3>
+<p>Figma interface</p>
+</div>
+
+<div class="card">
+<h3>Dashboard</h3>
+<p>Admin panel UI</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact</h2>
+
+<input placeholder="Name"><br>
+<input placeholder="Email"><br>
+<textarea placeholder="Message"></textarea>
+
+</section>
+
+<footer>
+
+© 2026 HRB Portfolio
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<script>
+
+window.onload=function(){
+document.getElementById("loader").style.display="none"
+}
+
+particlesJS("particles-js",{
+particles:{
+number:{value:100},
+color:{value:"#00ffff"},
+shape:{type:"circle"},
+opacity:{value:0.5},
+size:{value:3},
+line_linked:{
+enable:true,
+distance:150,
+color:"#00ffff",
+opacity:0.4,
+width:1
+},
+move:{enable:true,speed:2}
+}
+});
+
+function mode(){
+document.body.classList.toggle("light");
+}
+
+const name="Hojiakbar Radjabov";
+let n=0;
+
+function typeName(){
+
+document.getElementById("name").innerHTML=name.substring(0,n);
+
+n++;
+
+if(n<=name.length){
+setTimeout(typeName,150);
+}
+
+}
+
+typeName();
+
+const words=["Web Developer","UI Designer","Creative Coder"];
+
+let i=0;
+let j=0;
+let current="";
+let deleting=false;
+
+function type(){
+
+current=words[i];
+
+if(deleting){
+j--;
+}else{
+j++;
+}
+
+document.getElementById("text").innerHTML=current.substring(0,j);
+
+if(!deleting && j==current.length){
+
+deleting=true;
+setTimeout(type,1000);
+return;
+
+}
+
+if(deleting && j==0){
+
+deleting=false;
+i++;
+
+if(i==words.length){
+i=0;
+}
+
+}
+
+setTimeout(type,120);
+
+}
+
+type();
+
+</script>
+
+</body>
+</html>
